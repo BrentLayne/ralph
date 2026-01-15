@@ -88,9 +88,9 @@ if $verbose; then
 fi
 
 # Build base claude command
-claude_cmd=(claude -p "$prompt" --print)
+claude_cmd=(claude -p "$prompt" --print --permission-mode=acceptEdits)
 if $skip_permissions; then
-    claude_cmd+=(--dangerously-skip-permissions)
+    claude_cmd+=(" --dangerously-skip-permissions")
 fi
 
 # Main loop
