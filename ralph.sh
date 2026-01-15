@@ -7,6 +7,7 @@ set -euo pipefail
 max_iterations=10
 verbose=false
 skip_permissions=false
+sleep_seconds=0
 prompt=""
 prompt_file=""
 
@@ -20,6 +21,7 @@ Options:
     --prompt-file FILE    Read prompt from file instead of inline argument
     --max-iterations N    Maximum iterations (default: 10)
     --skip-permissions    Pass --dangerously-skip-permissions to Claude Code
+    --sleep SECONDS       Sleep for SECONDS between iterations (default: 0)
     --verbose             Show timestamps and save iteration outputs to logs
     -h, --help            Show this help message
 
@@ -44,6 +46,10 @@ while [[ $# -gt 0 ]]; do
         --skip-permissions)
             skip_permissions=true
             shift
+            ;;
+        --sleep)
+            sleep_seconds="$2"
+            shift 2
             ;;
         --verbose)
             verbose=true
@@ -126,6 +132,14 @@ while [ $iteration -lt $max_iterations ]; do
             echo "Logs saved to: $log_dir/"
         fi
         exit 0
+    fi
+
+    # Sleep between iterations if specified
+    if [[ $sleep_seconds -gt 0 ]]; then
+        if $verbose; then
+            echo "[$(date '+%H:%M:%S')] Sleeping for $sleep_seconds seconds..."
+        fi
+        sleep "$sleep_seconds"
     fi
 done
 
